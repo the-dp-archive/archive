@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive Access</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0b0d12;
+      color: #f4efe2;
+      font-family: Georgia, serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .archive-box {
+      width: 100%;
+      max-width: 700px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      padding: 3rem;
+      border-radius: 16px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      opacity: 0.8;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .status {
+      font-size: 0.95rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 2rem;
+      opacity: 0.7;
+    }
+
+    input {
+      width: 100%;
+      padding: 1rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    button {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      background: #d7b56d;
+    }
+
+    .message {
+      margin-top: 1.5rem;
+      min-height: 24px;
+      font-size: 0.95rem;
+    }
+
+    .hint {
+      margin-top: 2rem;
+      opacity: 0.45;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <!-- The archive waits -->
+
+  <div class="archive-box">
+    <div class="status">ARCHIVE STATUS: RESTRICTED</div>
+
+    <h1>ENTER AUTHORIZATION PHRASE</h1>
+
+    <p class="subtitle">
+      Access to Destiny Playground remains locked.<br>
+      Authorized users may proceed.
+    </p>
+
+    <input
+      type="text"
+      id="passwordInput"
+      placeholder="Authorization Phrase"
+      autocomplete="off"
+    />
+
+    <button onclick="checkPassword()">REQUEST ACCESS</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="hint">
+      VJFT VQ HVBSEJBO
+    </div>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const input = document
+        .getElementById("passwordInput")
+        .value
+        .trim()
+        .toUpperCase();
+
+      const message = document.getElementById("message");
+      const correctPassword = "EYES UP GUARDIAN";
+
+      if (input === correctPassword) {
+        message.textContent = "ACCESS GRANTED — Redirecting...";
+
+        setTimeout(() => {
+          window.location.href = "success.html";
+        }, 1500);
+      } else {
+        message.textContent = "ACCESS DENIED";
+      }
+    }
+  </script>
+</body>
+</html>
